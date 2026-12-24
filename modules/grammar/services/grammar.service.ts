@@ -99,4 +99,10 @@ export const grammarService = {
 
     return grammarRepository.create(userId, prepareData);
   },
+
+  async update(userId: string, id: string, data: GrammarUpdateData) {
+    const prepareData = prepareUpdateData(data);
+
+    return grammarRepository.update(userId, id, prepareData);
+  },
 };
