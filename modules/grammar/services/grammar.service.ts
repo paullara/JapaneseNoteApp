@@ -60,3 +60,33 @@ function prepareUpdateData(data: GrammarUpdateData): GrammarUpdateData {
 
   return prepared;
 }
+
+export const grammarService = {
+  async getAll(userId: string, options: GrammarFilters = {}) {
+    const page = Math.max(1, options.page ?? 1);
+    const pageSize = Math.min(100, Math.max(1, options.pageSize ?? 10));
+
+    const { page: _page, pageSize: _pageSize, ...filters } = options;
+
+    const skip = (page - 1) * pageSize;
+
+    const [grammar, total] = await Promise.all([
+      grammarRepository.findAll(userId, {
+        ...filters,
+        skip,
+        take: pageSize,
+      }),
+      grammarRepository.count(userId, filters),
+    ]);
+
+    return {
+      grammar,
+      pagination: {
+        page,
+        pageSize,
+        total,
+        totalPages: Math.ceil(total / pageSize),
+      },
+    };
+  },
+};
