@@ -109,4 +109,8 @@ export const grammarService = {
   async delete(userId: string, id: string) {
     return grammarRepository.delete(userId, id);
   },
+
+  async setFavorite(userId: string, id: string, isFavorite: boolean) {
+    return grammarRepository.setFavorite(userId, id, isFavorite);
+  },
 };
