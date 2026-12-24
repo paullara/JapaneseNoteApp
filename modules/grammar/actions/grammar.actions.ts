@@ -121,5 +121,80 @@ export async function updateGramar(id: string, data: unknown) {
     if (!dataResult.success) {
       return invalidInput(dataResult.error);
     }
+
+    const grammar = await grammarService.update(
+      userId,
+      idResult.data.id,
+      dataResult.data,
+    );
+
+    if (!grammar) {
+      return {
+        success: false as const,
+        error: "Grammar not found",
+      };
+    }
+
+    return {
+      success: true as const,
+      message: "Grammar updated successfully.",
+      data: grammar,
+    };
+  });
+}
+
+export async function deleteGrammar(id: string) {
+  return runAuthenticatedAction(async (userId) => {
+    const result = grammarIdSchema.safeParse({ id });
+
+    if (!result.success) {
+      return invalidInput(result.error);
+    }
+
+    const deleted = await grammarService.delete(userId, result.data.id);
+
+    if (!deleted) {
+      return {
+        success: false as const,
+        error: "Grammar not found",
+      };
+    }
+
+    return {
+      success: true as const,
+      message: "Grammar deleted successfully.",
+    };
+  });
+}
+
+export async function setGrammarFavorite(id: string, isFavorite: boolean) {
+  return runAuthenticatedAction(async (userId) => {
+    const result = favoriteGrammarSchema.safeParse({
+      id,
+      isFavorite,
+    });
+
+    if (!result.success) {
+      return invalidInput(result.error);
+    }
+
+    const grammar = await grammarService.setFavorite(
+      userId,
+      result.data.id,
+      result.data.isFavorite,
+    );
+
+    if (!grammar) {
+      return {
+        success: false as const,
+        error: "Grammar not found.",
+      };
+    }
+
+    return {
+      success: true as const,
+      message: "Favorite status upated",
+      data: grammar,
+    };
   });
 }
