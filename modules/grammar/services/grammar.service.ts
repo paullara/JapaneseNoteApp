@@ -105,4 +105,8 @@ export const grammarService = {
 
     return grammarRepository.update(userId, id, prepareData);
   },
+
+  async delete(userId: string, id: string) {
+    return grammarRepository.delete(userId, id);
+  },
 };
