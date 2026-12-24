@@ -89,4 +89,14 @@ export const grammarService = {
       },
     };
   },
+
+  async getById(userId: string, id: string) {
+    return grammarRepository.findById(userId, id);
+  },
+
+  async create(userId: string, data: GrammarCreateData) {
+    const prepareData = prepareCreateData(data);
+
+    return grammarRepository.create(userId, prepareData);
+  },
 };
