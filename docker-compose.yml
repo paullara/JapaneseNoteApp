@@ -1,6 +1,6 @@
 services:
   web:
-    build:
+    build: .
     container_name: nextjs-app
     ports:
       - "3000:3000"
@@ -9,4 +9,4 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
-    commands: sh -c "npx prisma generate && npm run dev -- -H 0.0.0.0"
+    command: sh -c "npx prisma generate && npm run dev -- -H 0.0.0.0"
