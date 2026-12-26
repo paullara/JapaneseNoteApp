@@ -33,7 +33,7 @@ export const sentenceIdSchema = z.object({
   isFavorite: z.boolean(),
 });
 
-export const favoriteGrammarSchema = z.object({
+export const favoriteSentenceSchema = z.object({
   id: z.string().min(1, "Sentence ID is required."),
   isFavorite: z.boolean(),
 });
