@@ -18,7 +18,7 @@ export type SentenceFilters = {
 
 export type SentenceRepositoryFilters = {
   search?: string;
-  isFavorite?: string;
+  isFavorite?: boolean;
   skip?: number;
   take?: number;
 };
