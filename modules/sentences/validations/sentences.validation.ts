@@ -37,3 +37,13 @@ export const favoriteGrammarSchema = z.object({
   id: z.string().min(1, "Sentence ID is required."),
   isFavorite: z.boolean(),
 });
+
+export const getSentenceSchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+
+  pageSize: z.coerce.number().int().min(1).max(200).default(20),
+
+  search: z.string().trim().optional(),
+
+  isFavorite: z.boolean().optional(),
+});
