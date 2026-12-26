@@ -47,3 +47,7 @@ export const getSentenceSchema = z.object({
 
   isFavorite: z.boolean().optional(),
 });
+
+export type CreateSentenceInput = z.infer<typeof createSentenceSchema>;
+
+export type UpdateSentenceInput = z.infer<typeof updateSentenceSchema>;
