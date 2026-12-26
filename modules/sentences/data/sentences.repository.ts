@@ -47,4 +47,53 @@ export const sentenceRepository = {
       where: buildWhere(userId, filters),
     });
   },
+
+  async findById(userId: string, id: string) {
+    return prisma.sentence.findFirst({
+      where: { id: userId },
+    });
+  },
+
+  async create(userId: string, data: SentenceCreateData) {
+    return prisma.sentence.create({
+      data: {
+        ...data,
+        userId,
+      },
+    });
+  },
+
+  async update(userId: string, id: string, data: SentenceUpdateData) {
+    const result = await prisma.sentence.updateMany({
+      where: { id, userId },
+      data,
+    });
+
+    if (result.count === 0) {
+      return null;
+    }
+
+    return this.findById(userId, id);
+  },
+
+  async delete(userId: string, id: string) {
+    const result = await prisma.sentence.deleteMany({
+      where: { id, userId },
+    });
+
+    return result.count > 0;
+  },
+
+  async setFavorite(userId: string, id: string, isFavorite: boolean) {
+    const result = await prisma.sentence.updateMany({
+      where: { id, userId },
+      data: { isFavorite },
+    });
+
+    if (result.count === 0) {
+      return null;
+    }
+
+    return this.findById(userId, id);
+  },
 };
