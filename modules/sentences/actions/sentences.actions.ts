@@ -24,3 +24,25 @@ function invalidInput(error: z.ZodError) {
     fieldErrors: error.flatten().fieldErrors,
   };
 }
+
+async function runAuthenticatedAction<T>(
+  callback: (userId: string) => Promise<T>,
+) {
+  try {
+    const userId = await getCurrentUserId();
+
+    if (!userId) {
+      return {
+        success: false as const,
+        error: "You must logged in to perform this action.",
+      };
+    }
+  } catch (error) {
+    console.error("Grammar action error:", error);
+
+    return {
+      success: false as const,
+      error: "Something went wrong. Please try again.",
+    };
+  }
+}
