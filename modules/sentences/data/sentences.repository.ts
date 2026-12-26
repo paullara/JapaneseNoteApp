@@ -33,4 +33,18 @@ function buildWhere(
   return where;
 }
 
-export const sentenceRepository = {};
+export const sentenceRepository = {
+  async findAll(userId: string, options: SentenceRepositoryFilters = {}) {
+    const { skip = 0, take = 20, ...filters } = options;
+    return prisma.sentence.findMany({
+      where: buildWhere(userId, filters),
+      orderBy: { updatedAt: "desc" },
+    });
+  },
+
+  async count(userId: string, filters: SentenceRepositoryFilters = {}) {
+    return prisma.sentence.count({
+      where: buildWhere(userId, filters),
+    });
+  },
+};
