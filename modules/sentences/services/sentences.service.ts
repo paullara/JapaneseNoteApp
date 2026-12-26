@@ -55,3 +55,57 @@ function prepareUpdateData(data: SentenceUpdateData): SentenceUpdateData {
 
   return prepared;
 }
+
+export const sentenceService = {
+  async getAll(userId: string, options: SentenceFilters = {}) {
+    const page = Math.max(1, options.page ?? 1);
+    const pageSize = Math.min(100, Math.max(1, options.pageSize ?? 10));
+
+    const { page: _page, pageSize: _pageSize, ...filters } = options;
+
+    const skip = (page - 1) * pageSize;
+
+    const [sentence, total] = await Promise.all([
+      sentenceRepository.findAll(userId, {
+        ...filters,
+        skip,
+        take: pageSize,
+      }),
+      sentenceRepository.count(userId, filters),
+    ]);
+
+    return {
+      sentence,
+      pagination: {
+        page,
+        pageSize,
+        total,
+        totalPages: Math.ceil(total / pageSize),
+      },
+    };
+  },
+
+  async getById(userId: string, id: string) {
+    return sentenceRepository.findById(userId, id);
+  },
+
+  async create(userId: string, data: SentenceCreateData) {
+    const prepareData = prepareCreateData(data);
+
+    return sentenceRepository.create(userId, prepareData);
+  },
+
+  async update(userId: string, id: string, data: SentenceUpdateData) {
+    const prepareData = prepareUpdateData(data);
+
+    return sentenceRepository.update(userId, id, prepareData);
+  },
+
+  async delete(userId: string, id: string) {
+    return sentenceRepository.delete(userId, id);
+  },
+
+  async setFavorite(userId: string, id: string, isFavorite: boolean) {
+    return sentenceRepository.setFavorite(userId, id, isFavorite);
+  },
+};
