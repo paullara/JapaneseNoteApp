@@ -46,3 +46,68 @@ async function runAuthenticatedAction<T>(
     };
   }
 }
+
+export async function getSentence(filters: unknown = {}) {
+  return runAuthenticatedAction(async (userId) => {
+    const result = getSentenceSchema.safeParse(filters);
+
+    if (!result.success) {
+      return invalidInput(result.error);
+    }
+
+    const sentence = await sentenceService.getAll(userId, result.data);
+
+    return {
+      success: true as const,
+      data: sentence,
+    };
+  });
+}
+
+export async function getSentenceById(id: string) {
+  return runAuthenticatedAction(async (userId) => {
+    const result = sentenceIdSchema.safeParse(id);
+
+    if (!result.success) {
+      return invalidInput(result.error);
+    }
+
+    const sentence = await sentenceService.getById(userId, result.data.id);
+
+    if (!sentence) {
+      return {
+        success: false as const,
+        error: "Sentence not found",
+      };
+    }
+
+    return {
+      success: true as const,
+      data: sentence,
+    };
+  });
+}
+
+export async function createSentence(data: unknown) {
+  return runAuthenticatedAction(async (userId) => {
+    const result = createSentenceSchema.safeParse(data);
+
+    if (!result.success) {
+      return invalidInput(result.error);
+    }
+
+    const sentence = await sentenceService.create(userId, result.data);
+
+    return {
+      success: true as const,
+      message: "Sentence created successfully.",
+      data: sentence,
+    };
+  });
+}
+
+export async function updateSentence(id: string, data: unknown) {
+  return runAuthenticatedAction(async (userId) => {
+    const idResult = sentenceIdSchema.safeParse({ id });
+  });
+}
