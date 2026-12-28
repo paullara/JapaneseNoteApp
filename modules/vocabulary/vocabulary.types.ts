@@ -8,3 +8,21 @@ export type VocabularyCreateData = {
   notes?: string | null;
   isFavorite?: boolean;
 };
+
+export type VocabularyUpdateData = Partial<VocabularyCreateData>;
+
+export type VocabularyFilters = {
+  page?: number;
+  pageSize?: number;
+  search?: string;
+  jlptLevel?: string;
+  isFavorite?: boolean;
+};
+
+export type VocabularyRepositoryFilters = {
+  search?: string;
+  jlptLevel?: string;
+  isFavorite?: boolean;
+  skip?: number;
+  take?: number;
+};
