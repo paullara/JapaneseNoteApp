@@ -164,3 +164,35 @@ export async function deleteSentence(id: string) {
     };
   });
 }
+
+export async function setSentenceFavorite(id: string, isFavorite: boolean) {
+  return runAuthenticatedAction(async (userId) => {
+    const result = favoriteSentenceSchema.safeParse({
+      id,
+      isFavorite,
+    });
+
+    if (!result.success) {
+      return invalidInput(result.error);
+    }
+
+    const sentence = await sentenceService.setFavorite(
+      userId,
+      result.data.id,
+      result.data.isFavorite,
+    );
+
+    if (!sentence) {
+      return {
+        success: false as const,
+        error: "Sentence not found.",
+      };
+    }
+
+    return {
+      success: true as const,
+      messsage: "Favorite status updated.",
+      data: sentence,
+    };
+  });
+}
