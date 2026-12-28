@@ -109,5 +109,58 @@ export async function createSentence(data: unknown) {
 export async function updateSentence(id: string, data: unknown) {
   return runAuthenticatedAction(async (userId) => {
     const idResult = sentenceIdSchema.safeParse({ id });
+
+    if (!idResult.success) {
+      return invalidInput(idResult.error);
+    }
+
+    const dataResult = updateSentenceSchema.safeParse(data);
+
+    if (!dataResult.success) {
+      return invalidInput(dataResult.error);
+    }
+
+    const sentence = await sentenceService.update(
+      userId,
+      idResult.data.id,
+      dataResult.data,
+    );
+
+    if (!sentence) {
+      return {
+        success: false as const,
+        error: "Sentence not found.",
+      };
+    }
+
+    return {
+      success: true as const,
+      message: "Sentence updated successfully.",
+      data: sentence,
+    };
+  });
+}
+
+export async function deleteSentence(id: string) {
+  return runAuthenticatedAction(async (userId) => {
+    const result = sentenceIdSchema.safeParse({ id });
+
+    if (!result.success) {
+      return invalidInput(result.error);
+    }
+
+    const deleted = await sentenceService.delete(userId, result.data.id);
+
+    if (!deleted) {
+      return {
+        success: false as const,
+        error: "Sentence not found",
+      };
+    }
+
+    return {
+      success: true as const,
+      message: "Sentence deleted successfully.",
+    };
   });
 }
