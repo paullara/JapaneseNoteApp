@@ -26,13 +26,16 @@ function pickEditableFields(data) {
   );
 }
 
-function prepareVocabularyData(data, isUpdate = false) {
+function prepareVocabularyData(
+  data,
+  isUpdate = false,
+) {
   const allowedData = pickEditableFields(data);
   const prepared = {};
 
   for (const [key, value] of Object.entries(allowedData)) {
     if (key === "isFavorite") {
-      if (typeof value !== boolean) {
+      if (typeof value !== "boolean") {
         throw new Error("Favorite status must be a boolean");
       }
 
@@ -49,32 +52,24 @@ function prepareVocabularyData(data, isUpdate = false) {
       continue;
     }
 
-    if (
-      ["kanji", "romaji", "partOfSpeech", "jlptLevel", "notes"].includes(key)
-    ) {
-      if (value !== null && typeof value !== "string") {
-        throw new Error(`${key} must be a string`);
-      }
-
-      prepared[key] = normalizeOptionalText(value);
-    }
-
-    if (!isUpdate) {
-      if (!prepared.kana) {
-        throw new Error("Kana is required.");
-      }
-
-      if (!prepared.meaning) {
-        throw new Error("Meaning is required.");
-      }
-    }
-
-    if (isUpdate && Object.keys(prepared).length === 0) {
-      throw new Error("No valid vocabulary field provided");
-    }
-
-    return prepared;
+    prepared[key] = normalizeOptionalText(value);
   }
+
+  if (!isUpdate) {
+    if (!prepared.kana) {
+      throw new Error("Kana is required.");
+    }
+
+    if (!prepared.meaning) {
+      throw new Error("Meaning is required.");
+    }
+  }
+
+  if (isUpdate && Object.keys(prepared).length === 0) {
+    throw new Error("No valid vocabulary field provided");
+  }
+
+  return prepared;
 }
 
 export const vocabularyService = {

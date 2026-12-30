@@ -88,7 +88,7 @@ export async function getVocabularyById(id: string) {
   });
 }
 
-export async function createVocabulary(data: any) {
+export async function createVocabulary(data: unknown) {
   return runAuthenticatedAction(async (userId: string) => {
     const result = createVocabularySchema.safeParse(data);
 
@@ -106,7 +106,7 @@ export async function createVocabulary(data: any) {
   });
 }
 
-export async function updateVocabulary(id: string, data: string) {
+export async function updateVocabulary(id: string, data: unknown) {
   return runAuthenticatedAction(async (userId: string) => {
     const idResult = vocabularyIdSchema.safeParse({ id });
 

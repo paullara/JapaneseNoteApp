@@ -1,11 +1,12 @@
 import "server-only";
 import prisma from "@/app/lib/prisma";
 import type { Prisma } from "@/app/generated/prisma/client";
+
 import type {
   VocabularyCreateData,
   VocabularyUpdateData,
   VocabularyRepositoryFilters,
-} from "@/modules/vocabulary/vocabulary.types.ts";
+} from "@/modules/vocabulary/vocabulary.types";
 
 function buildWhere(
   userId: string,
@@ -13,7 +14,7 @@ function buildWhere(
 ): Prisma.VocabularyWhereInput {
   const where: Prisma.VocabularyWhereInput = { userId };
 
-  if (!filters.search?.trim()) {
+  if (filters.search?.trim()) {
     const search = filters.search.trim();
 
     where.OR = [
@@ -28,6 +29,10 @@ function buildWhere(
     where.jlptLevel = filters.jlptLevel;
   }
 
+  if (filters.partOfSpeech) {
+    where.partOfSpeech = filters.partOfSpeech;
+  }
+
   if (typeof filters.isFavorite === "boolean") {
     where.isFavorite = filters.isFavorite;
   }
@@ -38,9 +43,12 @@ function buildWhere(
 export const vocabularyRepository = {
   async findAll(userId: string, options: VocabularyRepositoryFilters = {}) {
     const { skip = 0, take = 20, ...filters } = options;
+
     return prisma.vocabulary.findMany({
       where: buildWhere(userId, filters),
       orderBy: { updatedAt: "desc" },
+      skip,
+      take,
     });
   },
 
@@ -50,9 +58,9 @@ export const vocabularyRepository = {
     });
   },
 
-  async findBy(userId: string, id: string) {
+  async findById(userId: string, id: string) {
     return prisma.vocabulary.findFirst({
-      where: { id: userId },
+      where: { id, userId },
     });
   },
 
@@ -71,9 +79,7 @@ export const vocabularyRepository = {
       data,
     });
 
-    if (result.count === 0) {
-      return null;
-    }
+    if (result.count === 0) return null;
 
     return this.findById(userId, id);
   },
@@ -87,14 +93,12 @@ export const vocabularyRepository = {
   },
 
   async setFavorite(userId: string, id: string, isFavorite: boolean) {
-    const result = await prisma.grammar.updateMany({
+    const result = await prisma.vocabulary.updateMany({
       where: { id, userId },
       data: { isFavorite },
     });
 
-    if (result.count === 0) {
-      return null;
-    }
+    if (result.count === 0) return null;
 
     return this.findById(userId, id);
   },
