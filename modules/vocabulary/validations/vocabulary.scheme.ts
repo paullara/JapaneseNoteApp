@@ -45,3 +45,6 @@ export const getVocabularySchema = z.object({
   partOfSpeech: z.string().optional(),
   isFavorite: z.boolean().optional(),
 });
+
+export type CreatedVocabularyInput = z.infer<typeof createVocabularySchema>;
+export type UpdateVocabularyInput = z.infer<typeof updateVocabularySchema>;
