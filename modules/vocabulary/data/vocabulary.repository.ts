@@ -85,4 +85,17 @@ export const vocabularyRepository = {
 
     return result.count > 0;
   },
+
+  async setFavorite(userId: string, id: string, isFavorite: boolean) {
+    const result = await prisma.grammar.updateMany({
+      where: { id, userId },
+      data: { isFavorite },
+    });
+
+    if (result.count === 0) {
+      return null;
+    }
+
+    return this.findById(userId, id);
+  },
 };
