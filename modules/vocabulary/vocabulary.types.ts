@@ -20,6 +20,7 @@ export type VocabularyFilters = {
 };
 
 export type VocabularyRepositoryFilters = {
+  partOfSpeech?: string;
   search?: string;
   jlptLevel?: string;
   isFavorite?: boolean;
