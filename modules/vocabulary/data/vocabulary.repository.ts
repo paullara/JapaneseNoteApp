@@ -43,4 +43,10 @@ export const vocabularyRepository = {
       orderBy: { updatedAt: "desc" },
     });
   },
+
+  async count(userId: string, filters: VocabularyRepositoryFilters = {}) {
+    return prisma.vocabulary.count({
+      where: buildWhere(userId, filters),
+    });
+  },
 };
