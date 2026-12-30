@@ -49,4 +49,40 @@ export const vocabularyRepository = {
       where: buildWhere(userId, filters),
     });
   },
+
+  async findBy(userId: string, id: string) {
+    return prisma.vocabulary.findFirst({
+      where: { id: userId },
+    });
+  },
+
+  async create(userId: string, data: VocabularyCreateData) {
+    return prisma.vocabulary.create({
+      data: {
+        ...data,
+        userId,
+      },
+    });
+  },
+
+  async update(userId: string, id: string, data: VocabularyUpdateData) {
+    const result = await prisma.vocabulary.updateMany({
+      where: { id, userId },
+      data,
+    });
+
+    if (result.count === 0) {
+      return null;
+    }
+
+    return this.findById(userId, id);
+  },
+
+  async delete(userId: string, id: string) {
+    const result = await prisma.vocabulary.deleteMany({
+      where: { id, userId },
+    });
+
+    return result.count > 0;
+  },
 };
