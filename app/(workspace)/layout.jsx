@@ -31,6 +31,11 @@ export default async function WorkspaceLayout({ children }) {
             Dashboard
           </Link>
         </nav>
+        <nav className="space-y-2">
+          <Link href="/vocabulary" className="block rounded-lg p-3">
+            Vocabulary
+          </Link>
+        </nav>
       </aside>
 
       <div className="ml-64">
