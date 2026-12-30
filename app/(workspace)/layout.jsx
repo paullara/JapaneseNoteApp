@@ -58,7 +58,7 @@ export default function WorkspaceLayout({ children }) {
 
         <nav className="space-y-2">
           <Link href="/dashboard" className="block rounded-lg p-3">
-            Dashboard
+            <h1 className="text-lg">Dashboard</h1>
           </Link>
 
           <Link href="/vocabulary" className="block rounded-lg p-3">
